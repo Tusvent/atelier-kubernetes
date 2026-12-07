@@ -60,8 +60,11 @@
 ## Bonus (facultatif)
 
 14. Bonus réalisés et remarques :
-    >
+    > - A : Ingress vers le Service `site` (port 80). Le site marche sur le port 8081, même en supprimant des pods, parce que l'Ingress passe par le Service et pas par un seul pod.
+    > - B : ajout d'une `readinessProbe` sur `/` et de limites de ressources. Avec `/nope`, nginx répond 404, donc les pods ne sont jamais prêts et ne reçoivent pas de trafic.
+    > - C : le `drain` vide `agent-0` et les pods sont recréés sur les autres nœuds. Après le `uncordon`, ils ne reviennent pas tout seuls : Kubernetes ne déplace pas des pods qui tournent déjà.
+    > - D : namespace `prod` créé avec une deuxième copie du site. Les noms sont les mêmes que dans `default` sans conflit, chaque namespace est isolé.
 
 ---
 
-**Score obtenu avec `./scripts/check.sh` :** ... / ...
+**Score obtenu avec `./scripts/check.sh` :** 18 / 18
